@@ -28,6 +28,13 @@ EOT
     ])
     error_message = "`name` must be between 1 and 80 characters long, start with a letter or number, end with a letter, number, or underscore, and may contain only letters, numbers, underscores (_), periods (.), or hyphens (-)."
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.network_security_perimeter_profiles : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.network_security_perimeter_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
